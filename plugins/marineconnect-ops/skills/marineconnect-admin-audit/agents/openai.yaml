@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Admin Audit"
+  short_description: "Admin, OAuth, audit, compliance"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-admin-audit to inspect this MarineConnect admin or audit case."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

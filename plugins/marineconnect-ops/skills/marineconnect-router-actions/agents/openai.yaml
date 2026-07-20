@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Router Actions"
+  short_description: "Router reboot and Wi-Fi preflight"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-router-actions to check router action readiness safely."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

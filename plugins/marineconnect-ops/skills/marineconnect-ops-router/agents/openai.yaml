@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Ops Router"
+  short_description: "Route MarineConnect ops requests"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-ops-router to route this MarineConnect operation to the right workflow."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

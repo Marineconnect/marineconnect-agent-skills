@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect QC Reporting"
+  short_description: "Prompt to tool chain QC reports"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-qc-reporting to produce an evidence-backed MarineConnect MCP QC report."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

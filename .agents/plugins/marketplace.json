@@ -1,0 +1,20 @@
+{
+  "name": "marineconnect",
+  "interface": {
+    "displayName": "MarineConnect"
+  },
+  "plugins": [
+    {
+      "name": "marineconnect-ops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/marineconnect-ops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

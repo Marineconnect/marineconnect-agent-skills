@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Monthly Lifecycle"
+  short_description: "Monthly activation and cutoff checks"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-monthly-lifecycle to inspect this monthly lifecycle case."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

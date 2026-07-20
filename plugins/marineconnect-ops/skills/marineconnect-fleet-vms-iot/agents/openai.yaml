@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Fleet VMS IoT"
+  short_description: "Fleet, vessel, VMS, IoT workflows"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-fleet-vms-iot to inspect this fleet, VMS, vessel, or IoT workflow."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

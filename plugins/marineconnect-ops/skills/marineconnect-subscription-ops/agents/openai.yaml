@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Subscription Ops"
+  short_description: "Tenant and vessel subscriptions"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-subscription-ops to inspect this MarineConnect subscription case."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

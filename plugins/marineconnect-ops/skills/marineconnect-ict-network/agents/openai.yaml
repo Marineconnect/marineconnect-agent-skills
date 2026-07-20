@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect ICT Network"
+  short_description: "ICT plans, bandwidth, VPN, firewall"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-ict-network to inspect this MarineConnect ICT network case."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

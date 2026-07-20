@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Provider Marketplace"
+  short_description: "eSIM, marketplace, telephony checks"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-provider-marketplace to inspect this MarineConnect provider or marketplace case."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

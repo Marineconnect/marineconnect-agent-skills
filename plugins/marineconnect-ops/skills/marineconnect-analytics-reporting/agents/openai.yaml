@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Analytics Reporting"
+  short_description: "Analytics and dashboard workflows"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-analytics-reporting to answer this MarineConnect analytics question."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

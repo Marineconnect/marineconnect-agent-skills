@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Finance Audit"
+  short_description: "Finance mismatch and audit workflow"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-finance-audit to audit this MarineConnect finance issue."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

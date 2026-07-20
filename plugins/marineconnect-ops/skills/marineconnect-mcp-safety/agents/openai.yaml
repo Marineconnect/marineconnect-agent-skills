@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect MCP Safety"
+  short_description: "Safety rules for MCP operations"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-mcp-safety to check this MarineConnect MCP operation before running tools."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

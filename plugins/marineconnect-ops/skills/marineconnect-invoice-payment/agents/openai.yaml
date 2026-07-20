@@ -1,0 +1,16 @@
+interface:
+  display_name: "MarineConnect Invoice Payment"
+  short_description: "Invoice and payment inspection"
+  brand_color: "#2E3E91"
+  default_prompt: "Use $marineconnect-invoice-payment to inspect this MarineConnect invoice or payment case."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "marineconnect"
+      description: "MarineConnect MCP server"
+      transport: "streamable_http"
+      url: "https://api.marineconnect.sg/api/v2/mcp"
+
+policy:
+  allow_implicit_invocation: true

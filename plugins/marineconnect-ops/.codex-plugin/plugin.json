@@ -1,0 +1,46 @@
+{
+  "name": "marineconnect-ops",
+  "version": "0.1.0",
+  "description": "Read-safe MarineConnect operations skills and OAuth-backed MCP tools for authorized operators.",
+  "author": {
+    "name": "MarineConnect",
+    "url": "https://marineconnect.sg"
+  },
+  "homepage": "https://marineconnect.sg",
+  "repository": "https://github.com/Marineconnect/marineconnect-agent-skills",
+  "license": "UNLICENSED",
+  "keywords": [
+    "marineconnect",
+    "mcp",
+    "operations",
+    "support",
+    "starlink",
+    "radius",
+    "subscription",
+    "finance",
+    "telemetry"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MarineConnect Ops",
+    "shortDescription": "Read-safe MarineConnect operations",
+    "longDescription": "MarineConnect Ops bundles 19 read-safe workflows for support, technical diagnostics, Radius and Smartbox, Starlink, subscriptions, pricing, invoices, finance audit, analytics, administration, provider marketplace operations, and evidence-backed MCP QC.",
+    "developerName": "MarineConnect",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://marineconnect.sg",
+    "defaultPrompt": [
+      "Triage a MarineConnect support case safely.",
+      "Check subscription, invoice, pricing, and telemetry evidence.",
+      "Run a read-safe MarineConnect MCP quality check."
+    ],
+    "brandColor": "#2E3E91",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png"
+  }
+}
