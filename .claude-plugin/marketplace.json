@@ -1,0 +1,16 @@
+{
+  "name": "marineconnect",
+  "description": "MarineConnect plugins for Claude.",
+  "owner": {
+    "name": "MarineConnect",
+    "url": "https://marineconnect.sg"
+  },
+  "plugins": [
+    {
+      "name": "marineconnect-ops",
+      "source": "./plugins/marineconnect-ops",
+      "description": "19 read-safe MarineConnect operations skills with the OAuth-backed MarineConnect MCP server.",
+      "category": "productivity"
+    }
+  ]
+}

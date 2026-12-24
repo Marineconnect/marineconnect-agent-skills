@@ -1,6 +1,6 @@
 {
   "name": "marineconnect-ops",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-safe MarineConnect operations skills and OAuth-backed MCP tools for authorized operators.",
   "author": {
     "name": "MarineConnect",

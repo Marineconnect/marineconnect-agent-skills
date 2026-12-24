@@ -89,11 +89,15 @@ function walkFiles(root) {
 const pluginPath = join(pluginRoot, ".codex-plugin", "plugin.json");
 const mcpPath = join(pluginRoot, ".mcp.json");
 const marketplacePath = join(repoRoot, ".agents", "plugins", "marketplace.json");
+const claudePluginPath = join(pluginRoot, ".claude-plugin", "plugin.json");
+const claudeMarketplacePath = join(repoRoot, ".claude-plugin", "marketplace.json");
 
 for (const [path, label] of [
   [pluginPath, "Plugin manifest"],
   [mcpPath, "MCP manifest"],
-  [marketplacePath, "Marketplace manifest"]
+  [marketplacePath, "Marketplace manifest"],
+  [claudePluginPath, "Claude plugin manifest"],
+  [claudeMarketplacePath, "Claude marketplace manifest"]
 ]) {
   requireFile(path, label);
 }
@@ -101,10 +105,16 @@ for (const [path, label] of [
 let plugin = {};
 let mcp = {};
 let marketplace = {};
+let claudePlugin = {};
+let claudeMarketplace = {};
+let packageJson = {};
 try {
   plugin = readJson(pluginPath);
   mcp = readJson(mcpPath);
   marketplace = readJson(marketplacePath);
+  claudePlugin = readJson(claudePluginPath);
+  claudeMarketplace = readJson(claudeMarketplacePath);
+  packageJson = readJson(join(repoRoot, "package.json"));
 } catch (error) {
   fail(`Manifest JSON is invalid: ${error.message}`);
 }
@@ -128,6 +138,10 @@ for (const field of ["composerIcon", "logo", "logoDark"]) {
 if (mcp.mcpServers?.marineconnect?.url !== "https://api.marineconnect.sg/api/v2/mcp") {
   fail("MCP endpoint must match the MarineConnect production MCP URL");
 }
+// Without this Claude asks for every scope the API offers, FishMap writes included.
+if (mcp.mcpServers?.marineconnect?.oauth?.scopes !== "mcp:access") {
+  fail("MCP sign-in must ask for the mcp:access scope only");
+}
 
 const marketplacePlugin = marketplace.plugins?.find((entry) => entry.name === "marineconnect-ops");
 if (marketplace.name !== "marineconnect") fail("Marketplace name must be marineconnect");
@@ -137,6 +151,27 @@ if (marketplacePlugin?.source?.path !== "./plugins/marineconnect-ops") {
 }
 if (marketplacePlugin?.policy?.installation !== "AVAILABLE") fail("Plugin must be available to install");
 if (marketplacePlugin?.policy?.authentication !== "ON_INSTALL") fail("Plugin must authenticate on install");
+
+// Claude finds skills/ and .mcp.json at the plugin root by itself, so its manifest does not list them.
+for (const field of ["name", "version", "description", "repository", "license"]) {
+  if (claudePlugin[field] !== plugin[field]) {
+    fail(`Claude and Codex plugin manifests differ in ${field}: ${claudePlugin[field]} and ${plugin[field]}`);
+  }
+}
+if (packageJson.version !== plugin.version) fail("package.json version must match the plugin version");
+if (typeof claudePlugin.icon !== "string" || !requireFile(resolve(pluginRoot, claudePlugin.icon ?? ""), "Claude plugin icon")) {
+  fail("Claude plugin icon must reference an existing asset");
+}
+
+const claudeMarketplacePlugin = claudeMarketplace.plugins?.find((entry) => entry.name === "marineconnect-ops");
+if (claudeMarketplace.name !== "marineconnect") fail("Claude marketplace name must be marineconnect");
+if (!claudeMarketplace.owner?.name) fail("Claude marketplace owner.name is required");
+if (claudeMarketplacePlugin?.source !== "./plugins/marineconnect-ops") {
+  fail("Claude marketplace plugin source path is invalid");
+}
+if (claudeMarketplacePlugin?.version !== undefined) {
+  fail("Set the version in the Claude plugin manifest only, not in the marketplace entry");
+}
 
 const actualSkills = readdirSync(skillsRoot, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -201,4 +236,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Validated MarineConnect Ops ${plugin.version}: ${actualSkills.length} skills, branded assets, marketplace, MCP metadata, and secret scan.`);
+console.log(`Validated MarineConnect Ops ${plugin.version}: ${actualSkills.length} skills, branded assets, Claude and Codex marketplaces, MCP metadata, and secret scan.`);
