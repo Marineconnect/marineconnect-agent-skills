@@ -1,0 +1,25 @@
+{
+  "name": "marineconnect-ops",
+  "displayName": "MarineConnect Ops",
+  "version": "0.2.0",
+  "description": "Read-safe MarineConnect operations skills and OAuth-backed MCP tools for authorized operators.",
+  "author": {
+    "name": "MarineConnect",
+    "url": "https://marineconnect.sg"
+  },
+  "homepage": "https://marineconnect.sg",
+  "repository": "https://github.com/Marineconnect/marineconnect-agent-skills",
+  "license": "UNLICENSED",
+  "keywords": [
+    "marineconnect",
+    "mcp",
+    "operations",
+    "support",
+    "starlink",
+    "radius",
+    "subscription",
+    "finance",
+    "telemetry"
+  ],
+  "icon": "./assets/icon.png"
+}

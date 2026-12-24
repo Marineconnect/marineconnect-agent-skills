@@ -3,7 +3,10 @@
     "marineconnect": {
       "type": "http",
       "url": "https://api.marineconnect.sg/api/v2/mcp",
-      "note": "MarineConnect production MCP server. OAuth authentication and server-side role authorization are required."
+      "note": "MarineConnect production MCP server. OAuth authentication and server-side role authorization are required.",
+      "oauth": {
+        "scopes": "mcp:access"
+      }
     }
   }
 }

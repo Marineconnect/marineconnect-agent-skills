@@ -16,11 +16,11 @@ Use this skill to prevent unsafe production operations.
 - If a tool returns zero rows, report that as evidence, not as a failure unless the user requested proof of data presence.
 
 ## Required Checks
-- Confirm the MarineConnect MCP server is connected when tool calls fail unexpectedly.
-- Confirm authorization is SuperAdmin before assuming access to all groups.
+- Confirm the MarineConnect MCP server is connected when tool calls fail unexpectedly. `Unauthorized` means the sign-in is missing or expired: ask the user to sign in again (in Claude Code, `/mcp`). `Forbidden` means the account may not use MarineConnect MCP: do not retry.
+- Do not assume access to all groups. SuperAdmin sees every tool; Finance and Technical see only their own.
 - Use `mcp_health_check` and `mcp_get_runtime_connectivity` for platform health questions.
-- Use `mcp_get_oauth_connected_clients` for connected-client questions.
-- Use `mcp_get_tool_audit_logs` or admin audit tools for traceability questions.
+- Use `mcp_get_oauth_connected_clients` for connected-client questions (SuperAdmin only).
+- Use `mcp_get_tool_audit_logs` (SuperAdmin only) or admin audit tools for traceability questions.
 
 ## Output
 - State whether the requested action is allowed in the current phase.

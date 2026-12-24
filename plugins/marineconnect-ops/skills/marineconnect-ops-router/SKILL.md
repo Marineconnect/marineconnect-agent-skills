@@ -26,14 +26,14 @@ Use this as the first-pass dispatcher for broad MarineConnect operations prompts
 - QC, proof, evidence report, all-tool smoke: use `marineconnect-qc-reporting`.
 
 ## Default Discovery
-1. Call `mcp_list_tools_by_role` with `{ role: "SuperAdmin", query: <user request>, include_planner: true, limit: 12 }` when the exact chain is not obvious.
+1. Call `mcp_list_tools_by_role` with `{ query: <user request>, include_planner: true, limit: 12 }` when the exact chain is not obvious.
 2. Follow the planner resolver chain before id-scoped tools.
 3. If multiple tools look valid, choose the least risky read/preflight tool first.
 
 ## Baseline Rules
 - Use the MarineConnect MCP server named `marineconnect`.
 - Assume Phase 2 is read-safe: do not call write, mutation, opt-in, opt-out, deactivate, cancel, delete, or execute tools unless a later phase explicitly allows it.
-- Treat SuperAdmin as the active runtime role unless the user explicitly states otherwise.
+- Access follows the signed-in account: SuperAdmin sees every tool, Finance and Technical see only the tools for their own work. If a tool is missing or answers `Access denied`, name the role it needs and stop.
 - When the user gives a name, label, kit, service line, username, invoice number, or ticket number instead of an id, resolve the entity first before calling id-scoped tools.
 - Use UTC for date/time filters unless a smartbox data-usage tool specifically requires a timezone parameter.
 - Prefer DATA_ANALYTICS for telemetry, throughput, dashboard/report, and time-series questions when an equivalent analytics tool exists; use CORE for source-of-truth state, invoices, pricing, support tickets, admin, OAuth, Radius, and audit logs.
